@@ -1,0 +1,89 @@
+name: lending-infra
+
+services:
+
+  lending-postgres:
+    container_name: lending-postgres
+    image: postgres:${POSTGRES_VERSION}
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d ${POSTGRES_DB} -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    volumes:
+      - lending-postgres-data:/var/lib/postgresql/data
+    networks:
+      - lending-infra
+
+  lending-backend:
+    container_name: lending-backend
+    build:
+      context: ./lending-poc
+      dockerfile: Dockerfile
+    ports:
+      - "2212:2212"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://lending-postgres:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+      CAMUNDA_CLIENT_GRPC_ADDRESS: http://zeebe:26500
+      CAMUNDA_CLIENT_REST_ADDRESS: http://operate:8080
+      CAMUNDA_CLIENT_TASKLIST_ADDRESS: http://tasklist:8080
+      CAMUNDA_CLIENT_ZEEBE_ADDRESS: http://zeebe:8080
+      APP_KEYCLOAK_BASE_URL: http://keycloak:18080/auth
+      APP_KEYCLOAK_REALM: camunda-platform
+      APP_KEYCLOAK_CLIENT_ID: lending-app
+      APP_KEYCLOAK_CLIENT_SECRET: lending-app-secret
+      APP_KEYCLOAK_ADMIN_USERNAME: admin
+      APP_KEYCLOAK_ADMIN_PASSWORD: admin
+      APP_CAMUNDA_CLIENT_ID: zeebe
+      APP_CAMUNDA_CLIENT_SECRET: zecret
+    restart: unless-stopped
+    depends_on:
+      lending-postgres:
+        condition: service_healthy
+    networks:
+      - lending-infra
+      - camunda-platform
+
+  lending-frontend:
+    container_name: lending-frontend
+    build:
+      context: ./lending-frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BACKEND_URL: http://lending-backend:2212
+    ports:
+      - "2213:2213"
+    environment:
+      NEXT_PUBLIC_BACKEND_URL: http://lending-backend:2212
+      CAMUNDA_AUTH_URL: http://keycloak:18080/auth/realms/camunda-platform/protocol/openid-connect/token
+      CAMUNDA_CLIENT_ID: zeebe
+      CAMUNDA_CLIENT_SECRET: zecret
+      CAMUNDA_OPERATE_URL: http://operate:8080
+      CAMUNDA_TASKLIST_URL: http://tasklist:8080
+      CAMUNDA_ZEEBE_URL: http://zeebe:8080
+    restart: unless-stopped
+    depends_on:
+      - lending-backend
+    networks:
+      - lending-infra
+      - camunda-platform
+
+volumes:
+  lending-postgres-data:
+
+networks:
+  lending-infra:
+  camunda-platform:
+    external: true
+    name: camunda-8-infra_camunda-platform

@@ -1,0 +1,23 @@
+# Frontend build output and dependencies
+node_modules/
+lending-frontend/.next/
+lending-frontend/node_modules/
+lending-frontend/coverage/
+lending-frontend/*.tsbuildinfo
+
+# Backend build output
+lending-poc/target/
+
+# IDE files
+lending-poc/.idea/
+.idea/
+.vscode/
+
+# Logs
+*.log
+*.out
+*.err
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:bpmndi="http://www.omg.org/spec/DMN/20180521/DI" xmlns:dc="http://www.omg.org/spec/DD/20180521/DC" xmlns:di="http://www.omg.org/spec/DD/20180521/DI" xmlns:camunda="http://camunda.org/schema/1.0" id="Definitions_LoanDecision" name="Loan Application Decision Table" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.46.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <decision id="LoanApplicationDecision" name="Loan Application Decision">
+    <decisionTable id="DecisionTable_Loan" hitPolicy="FIRST">
+      <input id="Input_creditScore" label="Credit Score">
+        <inputExpression id="LiteralExpression_1mrxtdt" typeRef="number">
+          <text>creditScore</text>
+        </inputExpression>
+      </input>
+      <input id="Input_annualIncome" label="Annual Income">
+        <inputExpression id="LiteralExpression_0ofsa91" typeRef="number">
+          <text>annualIncome</text>
+        </inputExpression>
+      </input>
+      <input id="Input_loanAmount" label="Loan Amount">
+        <inputExpression id="LiteralExpression_0ezc4uy" typeRef="number">
+          <text>loanAmount</text>
+        </inputExpression>
+      </input>
+      <input id="Input_employmentStatus" label="Employment Status">
+        <inputExpression id="LiteralExpression_1eosaqn" typeRef="string">
+          <text>employmentStatus</text>
+        </inputExpression>
+      </input>
+      <output id="Output_decisionResult" label="Decision Result" name="decisionResult" typeRef="string" />
+      <output id="Output_riskLevel" label="Risk Level" name="riskLevel" typeRef="string" />
+      <output id="Output_recommendedAction" label="Recommended Action" name="recommendedAction" typeRef="string" />
+      <rule id="Row_AutoApprove_1">
+        <inputEntry id="UnaryTests_creditScore_high">
+          <text>&gt;= 750</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_high">
+          <text>&gt;= 80000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_low">
+          <text>&lt;= 50000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_employed">
+          <text>"EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_decisionResult_autoapprove">
+          <text>"AUTO_APPROVE"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_riskLevel_low">
+          <text>"LOW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_approve">
+          <text>"Auto-approved: Excellent profile"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_AutoApprove_2">
+        <inputEntry id="UnaryTests_creditScore_good">
+          <text>&gt;= 700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_veryhigh">
+          <text>&gt;= 120000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_medium">
+          <text>&lt;= 100000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_employed2">
+          <text>"EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_auto2">
+          <text>"AUTO_APPROVE"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_low2">
+          <text>"LOW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_approve2">
+          <text>"Auto-approved: Strong income profile"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_AutoApprove_3">
+        <inputEntry id="UnaryTests_creditScore_good2">
+          <text>&gt;= 700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_medium">
+          <text>&gt;= 50000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_verylow">
+          <text>&lt;= 25000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_any">
+          <text>"EMPLOYED", "SELF_EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_auto3">
+          <text>"AUTO_APPROVE"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_low3">
+          <text>"LOW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_approve3">
+          <text>"Auto-approved: Manageable loan amount"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_Review_1">
+        <inputEntry id="UnaryTests_creditScore_fair">
+          <text>&gt;= 600</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_any">
+          <text>&gt;= 30000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_mid">
+          <text>&lt;= 100000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_verified">
+          <text>"EMPLOYED", "SELF_EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_review">
+          <text>"REVIEW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_medium">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_review">
+          <text>"Manual review required: Verify details"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_Review_2">
+        <inputEntry id="UnaryTests_creditScore_good3">
+          <text>&gt;= 700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_any2">
+          <text>&gt;= 50000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_high">
+          <text>&gt; 100000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_employed3">
+          <text>"EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_review2">
+          <text>"REVIEW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_medium2">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_review2">
+          <text>"Manual review required: High loan amount"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_Review_3">
+        <inputEntry id="UnaryTests_creditScore_good4">
+          <text>&gt;= 700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_high2">
+          <text>&gt;= 80000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_any">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_selfemployed">
+          <text>"SELF_EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_review3">
+          <text>"REVIEW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_medium3">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_review3">
+          <text>"Manual review required: Self-employed income verification"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_Reject_1">
+        <inputEntry id="UnaryTests_creditScore_low">
+          <text>&lt; 600</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_any3">
+          <text>&gt;= 0</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_any2">
+          <text>&gt;= 0</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_any2">
+          <text>"EMPLOYED", "SELF_EMPLOYED", "UNEMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_reject">
+          <text>"REJECT"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_high">
+          <text>"HIGH"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_reject">
+          <text>"Rejected: Credit score below threshold"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_Reject_2">
+        <inputEntry id="UnaryTests_creditScore_any">
+          <text>&gt;= 0</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_verylow">
+          <text>&lt; 30000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_significant">
+          <text>&gt; 15000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_any3">
+          <text>"EMPLOYED", "SELF_EMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_reject2">
+          <text>"REJECT"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_high2">
+          <text>"HIGH"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_reject2">
+          <text>"Rejected: Income insufficient for loan amount"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Row_Reject_3">
+        <inputEntry id="UnaryTests_creditScore_any2">
+          <text>&gt;= 0</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_income_any4">
+          <text>&gt;= 0</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_loanAmount_any3">
+          <text>&gt;= 0</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_employment_unemployed">
+          <text>"UNEMPLOYED"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_result_reject3">
+          <text>"REJECT"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_risk_high3">
+          <text>"HIGH"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_action_reject3">
+          <text>"Rejected: No verified employment"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

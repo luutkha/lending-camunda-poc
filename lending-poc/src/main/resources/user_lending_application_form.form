@@ -1,0 +1,138 @@
+{
+  "components": [
+    {
+      "label": "Customer ID",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0",
+        "columns": 8
+      },
+      "id": "Field_customerId",
+      "key": "customerId",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Customer Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0",
+        "columns": 8
+      },
+      "id": "Field_customerName",
+      "key": "customerName",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Email",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1",
+        "columns": 8
+      },
+      "id": "Field_email",
+      "key": "email",
+      "validate": {
+        "required": true,
+        "validationType": "email"
+      }
+    },
+    {
+      "label": "Phone",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1",
+        "columns": 8
+      },
+      "id": "Field_phone",
+      "key": "phone",
+      "validate": {
+        "required": true,
+        "validationType": "phone"
+      }
+    },
+    {
+      "label": "Annual Income ($)",
+      "type": "number",
+      "layout": {
+        "row": "Row_2",
+        "columns": 8
+      },
+      "id": "Field_annualIncome",
+      "key": "annualIncome",
+      "validate": {
+        "required": true,
+        "min": 0
+      }
+    },
+    {
+      "label": "Credit Score",
+      "type": "number",
+      "layout": {
+        "row": "Row_2",
+        "columns": 8
+      },
+      "id": "Field_creditScore",
+      "key": "creditScore",
+      "validate": {
+        "required": true,
+        "min": 300,
+        "max": 850
+      }
+    },
+    {
+      "label": "Employment Status",
+      "type": "select",
+      "layout": {
+        "row": "Row_3",
+        "columns": 8
+      },
+      "id": "Field_employmentStatus",
+      "key": "employmentStatus",
+      "values": [
+        {
+          "label": "Employed",
+          "value": "EMPLOYED"
+        },
+        {
+          "label": "Self-Employed",
+          "value": "SELF_EMPLOYED"
+        },
+        {
+          "label": "Unemployed",
+          "value": "UNEMPLOYED"
+        }
+      ],
+      "defaultValue": "EMPLOYED",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Loan Amount ($)",
+      "type": "number",
+      "layout": {
+        "row": "Row_3",
+        "columns": 8
+      },
+      "id": "Field_loanAmount",
+      "key": "loanAmount",
+      "validate": {
+        "required": true,
+        "min": 1000
+      }
+    }
+  ],
+  "type": "default",
+  "id": "user_lending_application_form",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.7.0",
+  "exporter": {
+    "name": "Codex",
+    "version": "1.0.0"
+  },
+  "schemaVersion": 12
+}
